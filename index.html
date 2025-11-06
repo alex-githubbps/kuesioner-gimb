@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kuesioner LKP GIMB Foundation – UTS Strategi Kewirausahaan Global</title>
+  <meta name="theme-color" content="#2563eb">
+  <link rel="manifest" href="manifest.json">
+  <style>
+    :root { --bg:#0f172a; --card:#ffffff; --accent:#2563eb; --muted:#64748b; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Noto Sans, "Apple Color Emoji","Segoe UI Emoji"; background: var(--bg); color:#0b1324; }
+    header { padding:24px 16px; background: linear-gradient(135deg,#0ea5e9 0%,#2563eb 35%,#1d4ed8 100%); color:white; position:sticky; top:0; z-index:1;}
+    header h1 { margin:0 0 6px; font-size: clamp(20px,3.5vw,30px); }
+    header p { margin:0; opacity:.95; }
+    main { padding: 24px 12px 80px; max-width: 980px; margin: 0 auto; }
+    .card { background: var(--card); border-radius: 16px; padding: 20px; margin: 16px 0; box-shadow: 0 10px 25px rgba(0,0,0,.08); }
+    .section-title { font-size: 20px; margin: 4px 0 10px; }
+    .help { color: var(--muted); font-size: 13px; margin: 0 0 14px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 720px){ .grid-2{ grid-template-columns: 1fr; } }
+    label.block { display:block; font-weight:600; margin: 12px 0 6px; }
+    input[type=text], input[type=number], select, textarea {
+      width: 100%; padding: 10px 12px; border: 1px solid #e5e7eb; border-radius: 10px; font-size: 14px; background:#fff;
+    }
+    textarea { min-height: 90px; resize: vertical; }
+    .choice { display:flex; flex-wrap: wrap; gap:12px; }
+    .choice label { display:flex; align-items:center; gap:8px; background:#f8fafc; border:1px solid #e5e7eb; padding:8px 12px; border-radius:999px; cursor:pointer; }
+    .actions { display:flex; gap:12px; flex-wrap: wrap; margin-top: 8px; }
+    button {
+      padding: 10px 14px; border:none; border-radius: 12px; font-weight: 600; cursor:pointer;
+      background: var(--accent); color:white; box-shadow: 0 6px 16px rgba(37,99,235,.35);
+    }
+    button.secondary { background:#0ea5e9; }
+    .footer-note { color:#cbd5e1; text-align:center; margin-top:18px; font-size:13px; }
+    .req { color:#ef4444; }
+    .divider { height:1px; background:#e5e7eb; margin:16px 0; }
+    .pill { display:inline-block; background:#e2e8f0; color:#0f172a; padding:3px 8px; border-radius:999px; font-size:12px; margin-left:6px;}
+  </style>
+</head>
+<body>
+<header>
+  <h1>Kuesioner LKP GIMB Foundation <span class="pill">UTS SKG</span></h1>
+  <p>Instrumen data Bab 2 & Bab 3 (Six Domains, SWOT, Porter). Situs statis – bisa dipasang di GitHub Pages / Netlify.</p>
+</header>
+
+<main>
+  <form id="form">
+    <div class="card">
+      <div class="section-title">A. Identitas Responden</div>
+      <div class="grid-2">
+        <div>
+          <label class="block">Nama responden <span class="req">*</span></label>
+          <input required name="identitas_nama" type="text" placeholder="Nama lengkap">
+        </div>
+        <div>
+          <label class="block">Jabatan/Peran di GIMB <span class="req">*</span></label>
+          <input required name="identitas_jabatan" type="text" placeholder="Contoh: Direktur, Koordinator Pelatihan, Trainer">
+        </div>
+      </div>
+      <div class="grid-2">
+        <div>
+          <label class="block">Kontak (Email/WA)</label>
+          <input name="identitas_kontak" type="text" placeholder="Email atau No. WA">
+        </div>
+        <div>
+          <label class="block">Tanggal Isi</label>
+          <input name="identitas_tanggal" type="text" placeholder="YYYY-MM-DD">
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">B. Profil Lembaga</div>
+      <div class="grid-2">
+        <div>
+          <label class="block">Tahun berdiri <span class="req">*</span></label>
+          <select required name="profil_tahun_berdiri">
+            <option value="">Pilih...</option>
+            <option>Sebelum 2010</option><option>2010–2015</option><option>2016–2020</option><option>Setelah 2020</option>
+          </select>
+        </div>
+        <div>
+          <label class="block">Bentuk badan hukum</label>
+          <select name="profil_badan_hukum">
+            <option value="">Pilih...</option>
+            <option>Yayasan</option><option>PT</option><option>CV</option><option>Lainnya</option>
+          </select>
+        </div>
+      </div>
+      <label class="block">Latar belakang berdiri (terbuka)</label>
+      <textarea name="profil_latar_belakang"></textarea>
+      <label class="block">Visi & misi (terbuka)</label>
+      <textarea name="profil_visi_misi"></textarea>
+      <label class="block">Target peserta utama (terbuka)</label>
+      <textarea name="profil_target"></textarea>
+      <label class="block">Layanan utama (pilih semua yang sesuai)</label>
+      <div class="choice">
+        <label><input type="checkbox" name="produk_layanan" value="Pelatihan Kewirausahaan">Pelatihan Kewirausahaan</label>
+        <label><input type="checkbox" name="produk_layanan" value="Digital Marketing">Digital Marketing</label>
+        <label><input type="checkbox" name="produk_layanan" value="Coaching Bisnis">Coaching Bisnis</label>
+        <label><input type="checkbox" name="produk_layanan" value="Teknologi Informasi">Teknologi Informasi</label>
+        <label><input type="checkbox" name="produk_layanan" value="Lainnya">Lainnya</label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">C. Operasional & Pemasaran</div>
+      <label class="block">Sistem pelatihan</label>
+      <div class="choice">
+        <label><input type="radio" name="operasional_sistem" value="Offline">Offline</label>
+        <label><input type="radio" name="operasional_sistem" value="Online">Online</label>
+        <label><input type="radio" name="operasional_sistem" value="Hybrid">Hybrid</label>
+      </div>
+      <label class="block">Platform digital</label>
+      <div class="choice">
+        <label><input type="checkbox" name="operasional_platform" value="Website">Website</label>
+        <label><input type="checkbox" name="operasional_platform" value="Instagram">Instagram</label>
+        <label><input type="checkbox" name="operasional_platform" value="Facebook">Facebook</label>
+        <label><input type="checkbox" name="operasional_platform" value="YouTube">YouTube</label>
+        <label><input type="checkbox" name="operasional_platform" value="LMS sendiri">LMS sendiri</label>
+      </div>
+      <label class="block">Alur pelaksanaan pelatihan (terbuka)</label>
+      <textarea name="operasional_alur"></textarea>
+      <label class="block">Penentuan biaya & pendanaan (terbuka)</label>
+      <textarea name="operasional_biaya"></textarea>
+      <label class="block">Metode promosi paling efektif (terbuka)</label>
+      <textarea name="operasional_promosi"></textarea>
+    </div>
+
+    <div class="card">
+      <div class="section-title">D. Masalah, Hambatan & Peluang</div>
+      <label class="block">Tantangan ekspansi ke luar Bandung</label>
+      <div class="choice">
+        <label><input type="radio" name="tantangan_ekspansi" value="Sangat tinggi">Sangat tinggi</label>
+        <label><input type="radio" name="tantangan_ekspansi" value="Tinggi">Tinggi</label>
+        <label><input type="radio" name="tantangan_ekspansi" value="Sedang">Sedang</label>
+        <label><input type="radio" name="tantangan_ekspansi" value="Rendah">Rendah</label>
+      </div>
+      <label class="block">Hambatan digitalisasi (pilih semua)</label>
+      <div class="choice">
+        <label><input type="checkbox" name="hambatan_digital" value="Internet">Internet</label>
+        <label><input type="checkbox" name="hambatan_digital" value="Peralatan">Peralatan</label>
+        <label><input type="checkbox" name="hambatan_digital" value="Kompetensi SDM">Kompetensi SDM</label>
+        <label><input type="checkbox" name="hambatan_digital" value="Promosi">Promosi</label>
+        <label><input type="checkbox" name="hambatan_digital" value="Lainnya">Lainnya</label>
+      </div>
+      <label class="block">Hambatan utama menuju pasar internasional (terbuka)</label>
+      <textarea name="hambatan_internasional"></textarea>
+      <label class="block">Peluang ekspansi global 3 tahun ke depan (terbuka)</label>
+      <textarea name="peluang_global"></textarea>
+    </div>
+
+    <div class="card">
+      <div class="section-title">E. SWOT</div>
+      <div class="grid-2">
+        <div>
+          <label class="block">Kekuatan (Strength) – terbuka</label>
+          <textarea name="swot_strength"></textarea>
+        </div>
+        <div>
+          <label class="block">Kelemahan (Weakness) – terbuka</label>
+          <textarea name="swot_weakness"></textarea>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div>
+          <label class="block">Peluang (Opportunity) – terbuka</label>
+          <textarea name="swot_opportunity"></textarea>
+        </div>
+        <div>
+          <label class="block">Ancaman (Threat) – terbuka</label>
+          <textarea name="swot_threat"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">F. Porter’s Five Forces</div>
+      <label class="block">Tingkat persaingan</label>
+      <div class="choice">
+        <label><input type="radio" name="porter_competition" value="Sangat ketat">Sangat ketat</label>
+        <label><input type="radio" name="porter_competition" value="Cukup ketat">Cukup ketat</label>
+        <label><input type="radio" name="porter_competition" value="Sedang">Sedang</label>
+        <label><input type="radio" name="porter_competition" value="Rendah">Rendah</label>
+      </div>
+      <label class="block">Daya tawar peserta (buyers)</label>
+      <div class="choice">
+        <label><input type="radio" name="porter_buyers" value="Sangat tinggi">Sangat tinggi</label>
+        <label><input type="radio" name="porter_buyers" value="Tinggi">Tinggi</label>
+        <label><input type="radio" name="porter_buyers" value="Sedang">Sedang</label>
+        <label><input type="radio" name="porter_buyers" value="Rendah">Rendah</label>
+      </div>
+      <label class="block">Pesaing utama & perbandingan (terbuka)</label>
+      <textarea name="porter_pesaing"></textarea>
+      <label class="block">Hubungan dengan trainer/mentor (suppliers) – terbuka</label>
+      <textarea name="porter_pemasok"></textarea>
+    </div>
+
+    <div class="card">
+      <div class="section-title">G. Six Domains of International Business</div>
+      <p class="help">Lengkapi kesiapan ekspansi global pada 6 domain.</p>
+
+      <label class="block">1) Lingkungan Pasar Internasional</label>
+      <div class="choice">
+        <label><input type="radio" name="six_market_knowledge" value="Sangat baik">Sangat baik</label>
+        <label><input type="radio" name="six_market_knowledge" value="Cukup baik">Cukup baik</label>
+        <label><input type="radio" name="six_market_knowledge" value="Kurang">Kurang</label>
+        <label><input type="radio" name="six_market_knowledge" value="Belum tahu">Belum tahu</label>
+      </div>
+      <textarea name="six_market_detail" placeholder="Negara/segmen prioritas & alasan (terbuka)"></textarea>
+
+      <div class="divider"></div>
+      <label class="block">2) Strategi Bisnis Global</label>
+      <div class="choice">
+        <label><input type="radio" name="six_strategy_plan" value="Sudah ada rencana tertulis">Sudah ada rencana tertulis</label>
+        <label><input type="radio" name="six_strategy_plan" value="Ada rencana lisan">Ada rencana lisan</label>
+        <label><input type="radio" name="six_strategy_plan" value="Belum ada">Belum ada</label>
+      </div>
+      <textarea name="six_strategy_detail" placeholder="Strategi utama & KPI (terbuka)"></textarea>
+
+      <div class="divider"></div>
+      <label class="block">3) SDM Global</label>
+      <div class="choice">
+        <label><input type="radio" name="six_hr_readiness" value="Siap">Siap</label>
+        <label><input type="radio" name="six_hr_readiness" value="Cukup siap">Cukup siap</label>
+        <label><input type="radio" name="six_hr_readiness" value="Belum siap">Belum siap</label>
+      </div>
+      <textarea name="six_hr_detail" placeholder="Kompetensi tersedia & kebutuhan pelatihan (terbuka)"></textarea>
+
+      <div class="divider"></div>
+      <label class="block">4) Operasional/Produksi</label>
+      <div class="choice">
+        <label><input type="radio" name="six_ops_platform" value="Ada & siap global">Ada & siap global</label>
+        <label><input type="radio" name="six_ops_platform" value="Ada tapi perlu peningkatan">Ada tapi perlu peningkatan</label>
+        <label><input type="radio" name="six_ops_platform" value="Belum ada">Belum ada</label>
+      </div>
+      <textarea name="six_ops_detail" placeholder="Platform e-learning, kurikulum, logistik (terbuka)"></textarea>
+
+      <div class="divider"></div>
+      <label class="block">5) Keuangan & Investasi</label>
+      <select name="six_fin_source">
+        <option value="">Sumber pendanaan utama…</option>
+        <option>Internal</option><option>Kerja sama</option><option>Sponsor/CSR</option><option>Hibah/Donor</option><option>Lainnya</option>
+      </select>
+      <textarea name="six_fin_detail" placeholder="Kebutuhan investasi, risiko kurs, pricing (terbuka)"></textarea>
+
+      <div class="divider"></div>
+      <label class="block">6) Manajemen & Kepemimpinan</label>
+      <div class="choice">
+        <label><input type="radio" name="six_leadership_support" value="Sangat mendukung">Sangat mendukung</label>
+        <label><input type="radio" name="six_leadership_support" value="Mendukung">Mendukung</label>
+        <label><input type="radio" name="six_leadership_support" value="Sebagian">Sebagian</label>
+        <label><input type="radio" name="six_leadership_support" value="Belum mendukung">Belum mendukung</label>
+      </div>
+      <textarea name="six_leadership_detail" placeholder="Peran pimpinan dalam jejaring & inovasi (terbuka)"></textarea>
+    </div>
+
+    <div class="card">
+      <div class="section-title">H. Strategi Kreatif & Inovatif</div>
+      <label class="block">Inovasi digital yang telah dilakukan</label>
+      <div class="choice">
+        <label><input type="checkbox" name="inovasi_digital" value="E-learning">E-learning</label>
+        <label><input type="checkbox" name="inovasi_digital" value="Webinar">Webinar</label>
+        <label><input type="checkbox" name="inovasi_digital" value="Coaching Online">Coaching Online</label>
+        <label><input type="checkbox" name="inovasi_digital" value="Sistem Langganan">Sistem Langganan</label>
+        <label><input type="checkbox" name="inovasi_digital" value="Belum ada">Belum ada</label>
+      </div>
+      <label class="block">Rencana inovasi baru (terbuka)</label>
+      <textarea name="inovasi_rencana"></textarea>
+      <label class="block">Dukungan yang paling dibutuhkan (terbuka)</label>
+      <textarea name="inovasi_dukungan"></textarea>
+    </div>
+
+    <div class="actions">
+      <button type="submit">Kirim</button>
+      <button type="button" class="secondary" id="download">Unduh Salinan (CSV)</button>
+    </div>
+  </form>
+
+  <p class="footer-note">Catatan: situs ini dapat disajikan di GitHub Pages/Netlify. Atur endpoint (Google Apps Script / Formspree) pada <strong>assets/script.js</strong> → variabel <code>WEBHOOK_URL</code>.</p>
+</main>
+
+<script src="assets/script.js"></script>
+</body>
+</html>
